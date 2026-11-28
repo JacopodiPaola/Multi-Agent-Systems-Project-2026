@@ -9,11 +9,11 @@ conditions = {
     "B": {"rules": ()},# solitary fish (no social interactions)
 }
 for value in (0.4, 0.3, 0.2, 0.1):
-    conditions["repulsion=" + str(value)] = {"repulsion": value}
+    conditions["rep=" + str(value)] = {"repulsion": value}
 for value in (2.5, 2.0, 1.5, 1.0):
-    conditions["orientation=" + str(value)] = {"orientation": value}
+    conditions["ori=" + str(value)] = {"orientation": value}
 for value in (5.0, 4.0, 3.5, 3.0):
-    conditions["attraction=" + str(value)] = {"attraction": value}
+    conditions["att=" + str(value)] = {"attraction": value}
 
 jobs = []
 for condition_number, (name, settings) in enumerate(conditions.items()):
