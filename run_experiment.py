@@ -1,23 +1,19 @@
-"""Final experiment: 14 conditions x 30 runs = 420 runs. Takes about 1 hour with 2 runs at the same time.
-
-Run from this folder:  python run_experiment.py
-Results are added to results.csv (one row per run). If you stop the program, start it again to continue.
-"""
+#Final experiment: 14 conditions x 30 runs = 420 runs. Takes about 1 hour.
 from simulation import run_many
 
 RUNS_PER_CONDITION = 30
 
-# Condition name -> settings that differ from the baseline in simulation.py
+# Condition name are the settings that differ from the baseline in simulation.py
 conditions = {
     "A": {},                                   # school with all three interactions
     "B": {"rules": ()},                        # solitary fish (no social interactions)
 }
 for value in (0.4, 0.3, 0.2, 0.1):
-    conditions["rep=" + str(value)] = {"repulsion": value}
+    conditions["repulsion=" + str(value)] = {"repulsion": value}
 for value in (2.5, 2.0, 1.5, 1.0):
-    conditions["ori=" + str(value)] = {"orientation": value}
+    conditions["orientation=" + str(value)] = {"orientation": value}
 for value in (5.0, 4.0, 3.5, 3.0):
-    conditions["att=" + str(value)] = {"attraction": value}
+    conditions["attraction=" + str(value)] = {"attraction": value}
 
 jobs = []
 for condition_number, (name, settings) in enumerate(conditions.items()):
