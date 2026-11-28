@@ -11,6 +11,7 @@ tests = [(1000, {}), (1100, {"rules": ()}), (1303, {"repulsion": 0.3}),
 
 
 for seed, settings in tests:
-    new = run_one(seed, **settings)["outcome"]
+    new = run_one(seed, **settings)["outcome"]  #to be commented "Rerun this saved seed and settings via simulation.run_one(); compare only outcome."
     old = stored.loc[seed, "outcome"]
+    #to be commented "Explain the 1e-9 tolerance: printed values can look identical at six decimals."
     print("seed", seed, "stored %.6f" % old, "new %.6f" % new, "OK" if abs(old - new) < 1e-9 else "DIFFERENT")
