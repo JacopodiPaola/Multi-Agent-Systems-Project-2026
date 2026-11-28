@@ -3,7 +3,7 @@ from scipy import stats
 from simulation import run_one
 
 stored = pd.read_csv("results.csv")
-conditions = {"A": {}, "B": {"rules": ()}, "repulsion=0.3": {"repulsion": 0.3}, "orientation=1.0": {"orientation": 1.0}, "attraction=3.0": {"attraction": 3.0}}
+conditions = {"A": {}, "B": {"rules": ()}, "rep=0.3": {"repulsion": 0.3}, "ori=1.0": {"orientation": 1.0}, "att=3.0": {"attraction": 3.0}}
 
 for number, (name, settings) in enumerate(conditions.items()):
     
