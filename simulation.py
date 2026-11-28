@@ -42,20 +42,18 @@ def run_one(seed, repulsion=0.5, orientation=3.0, attraction=5.5, rules=ALL_RULE
     last_third_starts = steps - steps // 3
 
     for step in range(steps):
-        model.step()  #to be commented "Trace GoldenShinersModel.step(): decide, advance, then record state."
+        model.step()
 
         #the brightness of the light field at the height (y) of every fish
         heights = [fish.position[1] for fish in model.agents]
-        brightness.append(field.brightness(np.array(heights)).mean())  #to be commented "Explain field.brightness(): map updated fish heights to light values, then average."
+        brightness.append(field.brightness(np.array(heights)).mean())
 
-        #to be commented "Explain helper calls: coordinates → distances → connected group size and closest pair; model supplies polarization and rotation."
         if step >= last_third_starts and (step - last_third_starts) % MEASURE_EVERY == 0:
             distances = study_tools.pair_distances(study_tools.fish_positions(model))
             metrics = compute_group_metrics(model)
             largest_group = study_tools.largest_group_size(distances, LINK_DISTANCE) / N_FISH
             school_measures.append([metrics["Polarization"], metrics["Rotation"], largest_group, distances.min()])
 
-    #to be commented "Flag that one- or two-step demos leave this list empty."
     school_measures = np.array(school_measures)
     polarization = school_measures[:, 0]
     rotation = school_measures[:, 1]
@@ -89,7 +87,7 @@ def run_one(seed, repulsion=0.5, orientation=3.0, attraction=5.5, rules=ALL_RULE
 
 def run_job(job):
     condition, seed, settings = job
-    result = run_one(seed, **settings)  #to be commented "Explain that settings overrides run_one defaults and this wrapper adds the condition."
+    result = run_one(seed, **settings)
     result["condition"] = condition
     return result
 
@@ -98,12 +96,12 @@ def run_many(jobs, csv_file, workers=2):
     done = set()
     if os.path.exists(csv_file):
         old = pd.read_csv(csv_file)
-        done = set(zip(old.condition, old.seed))  #to be commented "Resume by condition and seed. Changed settings with the same keys are skipped."
+        done = set(zip(old.condition, old.seed))
     todo = [job for job in jobs if (job[0], job[1]) not in done]
     print(len(todo), "runs to do,", len(done), "already done")
 
     with Pool(processes=workers, maxtasksperchild=1) as pool:
-        for result in pool.imap(run_job, todo):  #to be commented "imap calls run_job in workers and yields results in job order; one run per worker lifetime."
+        for result in pool.imap(run_job, todo):
             has_header = os.path.exists(csv_file)
             pd.DataFrame([result]).to_csv(csv_file, mode="a", header=not has_header, index=False)
             print(result["condition"], result["seed"])

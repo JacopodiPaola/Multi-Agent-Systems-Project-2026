@@ -22,6 +22,5 @@ for condition_number, (name, settings) in enumerate(conditions.items()):
         seed = 1000 + 100 * condition_number + run     # every run has its own seed; the pilot used seeds 1-30. Each condition starts 100 seeds after the previous one (e.g., 1000–1029, then 1100–1129).
         jobs.append((name, seed, settings))
 
-#to be commented "Explain how the main guard prevents Windows workers from launching another pool."
 if __name__ == "__main__":
-    run_many(jobs, "results.csv", workers=2)  #to be commented "Link to simulation.run_many(), which appends one row per run to results.csv."
+    run_many(jobs, "results.csv", workers=2)

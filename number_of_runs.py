@@ -8,7 +8,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from statsmodels.stats.power import TTestIndPower
 
-#to be commented "Point to run_pilot.py and explain that rename accepts older pilot CSV headers."
 pilot = pd.read_csv("pilot4.csv").rename(columns={"cond": "condition", "b_last": "outcome"})
 labels = {"A": "A: school", "B": "B: solitary fish", "ori=1.5": "orientation radius 1.5 BL"}
 
@@ -16,7 +15,6 @@ labels = {"A": "A: school", "B": "B: solitary fish", "ori=1.5": "orientation rad
 plt.figure(figsize=(5, 3.2))
 
 for condition, label in labels.items():
-    #to be commented "Explain that CV uses the first n seeds. The ±10% rule is a chosen stability cutoff."
     outcomes = pilot[pilot.condition == condition].sort_values("seed").outcome.values
     cv_per_n = []
 
@@ -55,7 +53,6 @@ power = TTestIndPower()
 
 d = abs(cohens_d(solitary, school))
 print("\nPilot effect school vs solitary: d = %.1f" % d)
-#to be commented "Explain solve_power: fixed effect size returns runs per group; fixed n returns detectable effect."
 print("Runs per condition needed for this effect (alpha = .05): %.1f" % power.solve_power(effect_size=d, alpha=0.05, power=0.8))
 
 
