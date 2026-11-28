@@ -14,9 +14,9 @@ import study_tools
 
 #Settings that are the same in every experiment
 N_FISH = 20
-STEPS = 6000                  # 6000 steps of 0.125 s = 750 s
-MEASURE_EVERY = 10            # school measures are taken every 10th step of the last third
-LINK_DISTANCE = 5.5           # fish closer than this are counted as "in one group"
+STEPS = 6000  #6000 steps of 0.125 s = 750 s
+MEASURE_EVERY = 10  #school measures are taken every 10th step
+LINK_DISTANCE = 5.5  #fish closer than this are counted as "in one group"
 
 ALL_RULES = ("repulsion", "orientation", "attraction")
 
@@ -31,19 +31,19 @@ def run_one(seed, repulsion=0.5, orientation=3.0, attraction=5.5, rules=ALL_RULE
         repulsion_radius=repulsion,
         orientation_radius=orientation,
         attraction_radius=attraction,
-        enabled_rules=tuple(rules),   #an empty tuple () means: solitary fish
+        enabled_rules=tuple(rules),  #an empty tuple for the solitary fish
         minimumSpeed=min_speed,
         maximumSpeed=max_speed,
         lightField=field,)
 
-    brightness = []        # average brightness at the fish positions, one value per step
-    school_measures = []   # measures of the school, taken in the last third only
+    brightness = []   #average brightness at the fish positions, one value per step
+    school_measures = [] #measures of the school, taken in the last third only
     last_third_starts = steps - steps // 3
 
     for step in range(steps):
         model.step()
 
-        # the brightness of the light field at the height (y) of every fish
+        #the brightness of the light field at the height (y) of every fish
         heights = [fish.position[1] for fish in model.agents]
         brightness.append(field.brightness(np.array(heights)).mean())
 

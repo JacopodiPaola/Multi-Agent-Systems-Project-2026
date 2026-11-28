@@ -5,8 +5,8 @@ RUNS_PER_CONDITION = 30
 
 # Condition name are the settings that differ from the baseline in simulation.py
 conditions = {
-    "A": {},                                   # school with all three interactions
-    "B": {"rules": ()},                        # solitary fish (no social interactions)
+    "A": {},# school with all three interactions
+    "B": {"rules": ()},# solitary fish (no social interactions)
 }
 for value in (0.4, 0.3, 0.2, 0.1):
     conditions["repulsion=" + str(value)] = {"repulsion": value}
@@ -18,7 +18,7 @@ for value in (5.0, 4.0, 3.5, 3.0):
 jobs = []
 for condition_number, (name, settings) in enumerate(conditions.items()):
     for run in range(RUNS_PER_CONDITION):
-        seed = 1000 + 100 * condition_number + run     # every run has its own seed; the pilot used seeds 1-30
+        seed = 1000 + 100 * condition_number + run # every run has its own seed, the pilot used seeds 1-30
         jobs.append((name, seed, settings))
 
 if __name__ == "__main__":

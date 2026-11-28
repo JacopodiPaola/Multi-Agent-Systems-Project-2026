@@ -3,7 +3,7 @@ import pandas as pd
 from simulation import run_one
 
 stored = pd.read_csv("results.csv")
-stored = stored.set_index("seed")
+stored = stored.set_index("seed") #we don't reuse seeds 
 
 
 tests = [(1000, {}), (1100, {"rules": ()}), (1303, {"repulsion": 0.3}),

@@ -6,7 +6,7 @@ from statsmodels.stats.power import TTestIndPower
 pilot = pd.read_csv("pilot4.csv").rename(columns={"cond": "condition", "b_last": "outcome"})
 labels = {"A": "A: school", "B": "B: solitary fish", "ori=1.5": "orientation radius 1.5 BL"}
 
-#CV for an increasing number of runs (runs in the order of their seed)
+#Standard deviation / mean (Coefficient of variation, CV) for an increasing number of runs (runs in the order of their seed)
 plt.figure(figsize=(5, 3.2))
 
 for condition, label in labels.items():
@@ -37,7 +37,7 @@ plt.tight_layout()
 plt.savefig("fig_cv.png", dpi=200)
 
 
-#Power analysis (two-sided t-test, power 80 %)
+#Power(probability of detecting a true effect of a given size at a given alpha) analysis (two-sided t test)
 def cohens_d(a, b):
     pooled_sd = (((len(a) - 1) * a.var(ddof=1) + (len(b) - 1) * b.var(ddof=1)) / (len(a) + len(b) - 2)) ** 0.5
     return (a.mean() - b.mean()) / pooled_sd
@@ -51,7 +51,7 @@ print("\nPilot effect school vs solitary: d = %.1f" % d)
 print("Runs per condition needed for this effect (alpha = .05): %.1f" % power.solve_power(effect_size=d, alpha=0.05, power=0.8))
 
 
-# We compare 12 shortened-radius conditions with the school, so alpha is divided by 12 (Bonferroni).
+# We compare 12 shortened radius conditions with the school, so alpha is divided by 12 (Bonferroni).
 # Smallest difference that still matters to us: one standard deviation (d = 1).
 print("Runs per condition to detect d = 1 (alpha = .05/12): %.1f" % power.solve_power(effect_size=1.0, alpha=0.05 / 12, power=0.8))
 
