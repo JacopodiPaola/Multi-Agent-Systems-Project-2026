@@ -1,7 +1,9 @@
-"""Run one simulation, measure the group, and summarise many runs.
+"""Holds our fixed definition of when a school works, with Puckett's parameters,
+and the functions to create, run and measure the model.
 
-The success definition and its thresholds are fixed here BEFORE any study is run
-(see checks/README.md, chapter 4).
+Run one simulation, measure the group, and summarise many runs.
+
+The success definition and its thresholds are fixed here BEFORE any study is run.
 Do not change them after seeing results.
 """
 
